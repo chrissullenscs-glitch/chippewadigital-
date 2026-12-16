@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chippewa Digital | Websites and AI helpers for Eau Claire small businesses</title>
+<meta name="description" content="Done-for-you websites, lead follow-up and website chat helpers for small businesses in Eau Claire and the Chippewa Valley, Wisconsin.">
+<!-- BRAND: "Chippewa Digital" (chosen by Chris, Dec 15, 2026). Domain chippewadigital.com registered Dec 16, 2026. -->
+<style>
+:root{--pine:#17463d;--pine-d:#0f332c;--cream:#f7f3ea;--paper:#fffdf8;--copper:#b85c1c;--copper-d:#964812;--ink:#1c2a27;--muted:#52615d;--line:#e2dccd;--ok:#1f7a55}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--pine)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;color:var(--pine-d);margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem)}
+h3{font-size:1.2rem}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.banner{background:#2a2a2a;color:#fff;font-size:.85rem;text-align:center;padding:8px 16px}
+.banner b{color:#ffd9a8}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{white-space:nowrap;font-family:Georgia,serif;font-weight:700;font-size:1.25rem;color:var(--pine-d);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--pine);display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;left:7px;top:6px;width:12px;height:12px;border:3px solid #f2c79a;border-radius:50%}
+nav.links{display:none;gap:22px}
+nav.links a{text-decoration:none;color:var(--ink);font-size:.95rem}
+nav.links a:hover{color:var(--copper)}
+.btn{display:inline-block;background:var(--copper);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:10px;border:0;font-size:1rem;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--copper-d)}
+.btn.ghost{background:transparent;color:var(--pine);border:2px solid var(--pine)}
+.btn.ghost:hover{background:var(--pine);color:#fff}
+.btn.sm{padding:9px 16px;min-height:40px;font-size:.92rem}
+.hero{background:linear-gradient(180deg,var(--cream),var(--paper));padding:48px 0 56px}
+.hero .grid{display:grid;gap:36px;align-items:center}
+.eyebrow{color:var(--copper);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;margin-bottom:12px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 10px}
+.fine{font-size:.88rem;color:var(--muted)}
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(15,51,44,.35)}
+.browser .bar{background:#efe9da;padding:8px 12px;display:flex;gap:6px;align-items:center}
+.browser .bar span{width:9px;height:9px;border-radius:50%;background:#cdbfa5}
+.browser .bar em{margin-left:10px;font-style:normal;font-size:.75rem;color:#6b6250}
+.tag{display:inline-block;background:#fff3e2;color:var(--copper-d);border:1px solid #f0cfa5;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:600}
+.tag.green{background:#e7f4ee;color:var(--ok);border-color:#b9dccb}
+.cards{display:grid;gap:18px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+.card.feat{border:2px solid var(--pine);position:relative}
+.card .price{font-family:Georgia,serif;font-size:2rem;color:var(--pine-d);margin:6px 0 0}
+.card .price small{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+.card ul{padding-left:1.1em;margin:14px 0;color:var(--ink)}
+.card li{margin:5px 0}
+.card .btn{margin-top:auto;text-align:center}
+.alt{background:var(--cream)}
+.two{display:grid;gap:28px}
+.samples{display:grid;gap:22px;margin-top:26px}
+.sample figure{margin:0}
+.sample figcaption{font-size:.92rem;color:var(--muted);margin-top:10px}
+.sample .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.notice{border-left:4px solid var(--copper);background:#fff7ec;padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0;font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efe9da;color:var(--pine-d)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.steps{counter-reset:s;display:grid;gap:16px;margin-top:26px;padding:0;list-style:none}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 70px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-weight:700;font-family:Georgia,serif}
+.steps b{display:block;color:var(--pine-d);margin-bottom:2px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:16px 0;color:var(--pine-d);min-height:44px}
+details p{margin:0 0 16px;color:var(--ink)}
+.cols3{display:grid;gap:16px;margin-top:20px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.mini b{display:block;color:var(--pine-d);margin-bottom:4px}
+.contact{background:var(--pine);color:#fff}
+.contact h2{color:#fff}
+.contact a{color:#ffd9a8}
+.contact .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px;margin-top:16px}
+footer{background:var(--pine-d);color:#cfdad6;font-size:.88rem;padding:26px 0}
+footer a{color:#ffd9a8}
+.src{font-size:.82rem;color:var(--muted)}
+@media(min-width:720px){
+ .cards.c4{grid-template-columns:repeat(2,1fr)}
+ .cols3{grid-template-columns:repeat(3,1fr)}
+ .samples{grid-template-columns:repeat(3,1fr)}
+ .two{grid-template-columns:1fr 1fr}
+}
+@media(min-width:960px){
+ nav.links{display:flex}
+ .hero .grid{grid-template-columns:1.05fr .95fr}
+ .cards.c4{grid-template-columns:repeat(4,1fr)}
+ section{padding:84px 0}
+}
+@media(max-width:420px){body{font-size:16px}.btn{width:100%;text-align:center}.cta-row{flex-direction:column}.nav .btn,.btn.sm{width:auto}.logo{font-size:1.1rem}}
+
+.xmas{background:#fff7ec;border-top:1px solid #f0cfa5;border-bottom:1px solid #f0cfa5;padding:14px 0;text-align:center;font-size:.98rem}
+.xmas b{color:var(--copper-d)}
+.xmas a{font-weight:600}
+.deal{margin:10px 0 4px;padding:10px 12px;background:#fff7ec;border:1px dashed #e0a862;border-radius:10px;font-size:.92rem}
+.deal b{color:var(--copper-d)}
+.deal .lbl{display:block;font-weight:700;color:var(--copper-d);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.std{font-size:.85rem;color:var(--muted);margin:2px 0 0}
+
+/* ---- Color refresh (Dec 16, 2026): stronger color, same layout and copy ---- */
+:root{--pine:#0d5c4d;--pine-d:#083d33;--cream:#e3f1ec;--paper:#fffdf8;--copper:#d9541a;--copper-d:#b8420f;--ink:#1a2724;--muted:#45564f;--line:#cfe0d9;--ok:#12724c;--gold:#ffc46b}
+header.site{background:#083d33;border-bottom:3px solid var(--copper)}
+.logo{color:#fff}
+.logo i{background:var(--copper)}
+.logo i:after{border-color:#ffe2bf}
+nav.links a{color:#eef7f3}
+nav.links a:hover{color:var(--gold)}
+.xmas{background:linear-gradient(90deg,#c2410c,#e2661f,#c2410c);border:0;color:#fff}
+.xmas b{color:#fff}
+.xmas a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.hero{background:radial-gradient(1200px 500px at 85% 10%,#14705f 0%,rgba(20,112,95,0) 60%),linear-gradient(135deg,#0a4a3e 0%,#0d5c4d 55%,#0f6b57 100%);color:#f3faf7;border-bottom:5px solid var(--copper)}
+.hero h1{color:#fff}
+.hero .lead{color:#dcefe9}
+.hero .eyebrow{color:var(--gold)}
+.hero .fine{color:#d3e8e1}
+.hero .fine a{color:#ffd9a8}
+.hero .btn.ghost{color:#fff;border-color:#fff}
+.hero .btn.ghost:hover{background:#fff;color:#083d33}
+.hero .tag{background:#fff3e2;color:#9a3f0c}
+.btn{background:var(--copper);box-shadow:0 6px 16px -8px rgba(184,66,15,.7)}
+.btn:hover{background:var(--copper-d)}
+.btn.ghost{color:var(--pine-d);border-color:var(--pine)}
+#services{background:linear-gradient(180deg,#fff8ee,#fffdf8)}
+#services .eyebrow,#why .eyebrow,#about .eyebrow{color:var(--copper-d)}
+.card{border:1px solid #ecdcc6;border-top:6px solid var(--copper);box-shadow:0 10px 26px -18px rgba(8,61,51,.45)}
+.card:nth-child(2){border-top-color:#0f766e}
+.card:nth-child(3){border-top-color:#c2410c}
+.card.feat{border:1px solid var(--pine);border-top:6px solid var(--pine);background:linear-gradient(180deg,#e6f4ef,#fff 45%)}
+.deal{background:#fff0dc;border:1px dashed #e2661f}
+.deal b,.deal .lbl{color:#a83f0b}
+.notice{background:#fff0dc;border-left-color:#e2661f}
+#samples{background:#dff0ea}
+#why{background:#fffdf8}
+#process{background:#fdeede}
+#process .steps li:before{background:var(--copper)}
+#about{background:#eef7f3}
+#faq{background:#e3f1ec}
+.mini,.steps li,details{border-color:#d6e3dd}
+th{background:#cfe6dd;color:#083d33}
+.tag{background:#ffe9d2;border-color:#f2b77f;color:#9a3f0c}
+.tag.green{background:#d6efe3;border-color:#9fd3bd;color:#0f6a45}
+.contact{background:linear-gradient(135deg,#083d33,#0d5c4d)}
+footer{background:#052a24}
+
+/* ---- Live animated sample previews (Dec 16, 2026) ---- */
+.livecap{font-size:.82rem;color:var(--muted);margin:8px 0 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.livebadge{display:inline-flex;align-items:center;gap:6px;background:#0d5c4d;color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.livebadge:before{content:"";width:7px;height:7px;border-radius:50%;background:#ffc46b;animation:lvpulse 1.6s ease-in-out infinite}
+@keyframes lvpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.lv{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#fff;container-type:inline-size;text-align:left;line-height:1.35}
+.lv *{box-sizing:border-box}
+.lv-scroll{position:absolute;left:0;top:0;width:100%}
+.lv-anim .lv-scroll{animation:lvscroll 16s ease-in-out infinite}
+@keyframes lvscroll{0%,16%{transform:translateY(0)}30%,46%{transform:translateY(-33.333%)}60%,76%{transform:translateY(-66.667%)}90%,100%{transform:translateY(0)}}
+.lv-sec{height:62.5cqw;padding:3.2cqw 5cqw;position:relative;overflow:hidden}
+.lv-nav{display:flex;align-items:center;justify-content:space-between;font-size:2.1cqw;font-weight:700}
+.lv-nav span{font-weight:500;opacity:.8;font-size:1.8cqw}
+.lv-nav em{font-style:normal;padding:.9cqw 1.8cqw;border-radius:1cqw;font-size:1.7cqw;font-weight:700}
+.lv-eb{font-size:1.6cqw;letter-spacing:.18em;text-transform:uppercase;margin-top:5cqw;font-weight:700}
+.lv-h{font-size:6cqw;font-weight:800;line-height:1.05;margin:1.6cqw 0 1.8cqw;letter-spacing:-.01em}
+.lv-p{font-size:2cqw;max-width:52%;opacity:.85;margin:0}
+.lv-btns{display:flex;gap:1.4cqw;margin-top:2.6cqw}
+.lv-btn{font-size:1.8cqw;font-weight:700;padding:1.3cqw 2.4cqw;border-radius:1cqw;display:inline-block}
+.lv-art{position:absolute;right:5cqw;top:26%;width:30%;height:54%}
+.lv-chips{display:flex;gap:2.4cqw;margin-top:3cqw;font-size:1.6cqw;opacity:.9}
+.lv-sh{font-size:1.5cqw;letter-spacing:.2em;text-align:center;font-weight:700;margin:2cqw 0 .6cqw}
+.lv-h2{font-size:3.6cqw;font-weight:800;text-align:center;margin:0 0 2.6cqw}
+.lv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
+.lv-tile{border-radius:1.4cqw;padding:2.2cqw;font-size:1.8cqw;min-height:24cqw}
+.lv-tile b{display:block;font-size:2.2cqw;margin-bottom:.8cqw}
+.lv-formwrap{position:relative}
+.lv-form{max-width:60%;margin:0 auto;display:grid;gap:1.4cqw}
+.lv-in{background:#fff;border:1px solid #cfd8d5;border-radius:.9cqw;height:4.6cqw;padding:.8cqw 1.4cqw;font-size:1.8cqw;color:#334;overflow:hidden;white-space:nowrap}
+.lv-in.ta{height:7cqw}
+.lv-type{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0}
+.lv-ok{position:absolute;left:15%;right:15%;top:30%;opacity:0;text-align:center;font-size:2.2cqw;font-weight:700;padding:2.4cqw;border-radius:1.2cqw}
+.lv-land{background:#f6f3ea;color:#1f3327}
+.lv-land .lv-nav{color:#23432f}.lv-land .lv-nav em{background:#2f6b3f;color:#fff}
+.lv-land .lv-hero{background:linear-gradient(160deg,#eaf2e3,#f6f3ea)}
+.lv-land .lv-eb{color:#b5672a}
+.lv-land .lv-art{background:radial-gradient(circle at 40% 40%,#9ccb76,#3f7d4a 72%);border-radius:46% 54% 60% 40%}
+.lv-land .lv-btn.a{background:#2f6b3f;color:#fff}.lv-land .lv-btn.b{border:1.5px solid #2f6b3f;color:#2f6b3f}
+.lv-land .svc{background:#fff}
+.lv-land .lv-sh{color:#b5672a}.lv-land .lv-tile{background:#eef5e8;border-top:.8cqw solid #6aa34f}
+.lv-land .form{background:#e6efe0}
+.lv-land .lv-ok{background:#d8ecd2;color:#21532c}
+.lv-hvac{background:#0f1c2e;color:#fff}
+.lv-hvac .lv-nav em{background:#f26a1b;color:#fff}
+.lv-hvac .lv-hero{background:linear-gradient(135deg,#0d1a2b,#1b3150)}
+.lv-hvac .lv-eb{color:#f5a15a}
+.lv-hvac .lv-h .c{color:#7fb6e6}.lv-hvac .lv-h .w{color:#f26a1b}
+.lv-hvac .lv-art{border:.9cqw solid #4f7fb0;border-top:0;width:26%;height:32%;top:44%}
+.lv-hvac .lv-art:before{content:"";position:absolute;left:-10%;top:-55%;width:118%;height:60%;border-left:.9cqw solid #4f7fb0;border-top:.9cqw solid #4f7fb0;transform:skewY(-30deg);transform-origin:left bottom}
+.lv-hvac .lv-art:after{content:"72\00b0";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:6cqw}
+.lv-hvac .lv-btn.a{background:#f26a1b;color:#fff}.lv-hvac .lv-btn.b{border:1.5px solid #c9d6e5;color:#fff}
+.lv-hvac .svc{background:#13243a}
+.lv-hvac .lv-sh{color:#f5a15a}.lv-hvac .lv-tile{background:#1b3150;border-top:.8cqw solid #5aa0d6}
+.lv-hvac .form{background:#0f1c2e}
+.lv-hvac .lv-ok{background:#1f3d2c;color:#b9f0c8}
+.lv-clean{background:#fbfdff;color:#1f2f3d}
+.lv-clean .lv-nav i{font-style:normal;color:#2f6fa8}
+.lv-clean .lv-nav em{background:#2f6fa8;color:#fff}
+.lv-clean .lv-hero{background:linear-gradient(180deg,#eaf4fc,#fbfdff)}
+.lv-clean .lv-eb{color:#2f6fa8;letter-spacing:.02em;text-transform:none}
+.lv-clean .lv-h{font-weight:700}
+.lv-clean .lv-art{background:radial-gradient(circle,#d6ecfb 0 62%,transparent 63%);border-radius:50%}
+.lv-clean .lv-art u{position:absolute;left:28%;top:40%;width:44%;height:24%;background:#f2a28c;border-radius:1.4cqw;text-decoration:none}
+.lv-clean .lv-btn.a{background:#2f6fa8;color:#fff}.lv-clean .lv-btn.b{border:1.5px solid #2f6fa8;color:#2f6fa8}
+.lv-clean .svc{background:#fff}
+.lv-clean .lv-sh{color:#e07a5f}.lv-clean .lv-tile{background:#eef6fc;border-top:.8cqw solid #7fb6e0}
+.lv-clean .form{background:#eaf4fc}
+.lv-clean .lv-ok{background:#d9f0e3;color:#1d5c3c}
+.lv-spark{position:absolute;color:#e9b53a;font-size:3.2cqw}
+.lv-anim .lv-spark{animation:lvspark 2.4s ease-in-out infinite}
+@keyframes lvspark{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+.lv-anim .lv-hero .lv-eb,.lv-anim .lv-hero .lv-h,.lv-anim .lv-hero .lv-p,.lv-anim .lv-hero .lv-btns,.lv-anim .lv-hero .lv-art{animation:lvfade 1.1s ease-out both}
+.lv-anim .lv-hero .lv-h{animation-delay:.25s}.lv-anim .lv-hero .lv-p{animation-delay:.5s}.lv-anim .lv-hero .lv-btns{animation-delay:.75s}.lv-anim .lv-hero .lv-art{animation-delay:.4s}
+@keyframes lvfade{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+.lv-anim .lv-hero .lv-btn.a{animation:lvbtn 3s ease-in-out 1.6s infinite}
+@keyframes lvbtn{0%,100%{transform:scale(1)}8%{transform:scale(1.07)}16%{transform:scale(1)}}
+.lv-anim .t1 .lv-type{animation:lvtype 16s steps(14) infinite}
+.lv-anim .t2 .lv-type{animation:lvtype2 16s steps(22) infinite}
+@keyframes lvtype{0%,60%{width:0}66%,97%{width:100%}99%,100%{width:0}}
+@keyframes lvtype2{0%,66%{width:0}72%,97%{width:100%}99%,100%{width:0}}
+.lv-anim .lv-send{animation:lvsend 16s infinite}
+@keyframes lvsend{0%,73%{transform:scale(1);filter:none}75%{transform:scale(.92);filter:brightness(.85)}77%,100%{transform:scale(1)}}
+.lv-anim .lv-ok{animation:lvok 16s infinite}
+@keyframes lvok{0%,77%{opacity:0}79%,95%{opacity:1}97%,100%{opacity:0}}
+.lv-anim .lv-form{animation:lvformhide 16s infinite}
+@keyframes lvformhide{0%,77%{opacity:1}79%,95%{opacity:.08}97%,100%{opacity:1}}
+.shot .lv-chat{aspect-ratio:auto;height:600px;max-height:none;width:315px;max-width:100%;margin:0 auto;background:#f4f6f6;display:flex;flex-direction:column}
+.lv-chat .ch-head{background:#137a6c;color:#fff;padding:4% 5%;display:flex;gap:4%;align-items:center}
+.lv-chat .ch-av{width:15%;aspect-ratio:1;border-radius:50%;background:#fff;color:#137a6c;display:grid;place-items:center;font-weight:800;font-size:5.5cqw;flex:none}
+.lv-chat .ch-head b{display:block;font-size:6.5cqw}.lv-chat .ch-head small{font-size:4.2cqw;opacity:.9}
+.lv-chat .ch-body{flex:1;min-height:0;padding:4%;display:flex;flex-direction:column;gap:2.5%;overflow:hidden}
+.lv-chat .bub{max-width:86%;padding:3% 4%;border-radius:4cqw;font-size:4.3cqw;line-height:1.3}
+.lv-chat .bot{background:#fff;border:1px solid #e1e6e5;align-self:flex-start;border-bottom-left-radius:1cqw}
+.lv-chat .me{background:#137a6c;color:#fff;align-self:flex-end;border-bottom-right-radius:1cqw}
+.lv-chat .chips{display:flex;flex-wrap:wrap;gap:2.5%}
+.lv-chat .chip{border:1.5px solid #137a6c;color:#137a6c;border-radius:99px;padding:1% 3%;font-size:3.9cqw;background:#fff}
+.lv-chat.lv-anim .chip.pick{animation:lvpick 14s infinite}
+@keyframes lvpick{0%,16%{background:#fff;color:#137a6c}18%,28%{background:#d6efe8;color:#0d5c4d}30%,100%{background:#fff;color:#137a6c}}
+.lv-chat .typing{display:inline-flex;gap:1.2cqw;align-items:center}
+.lv-chat .typing i{width:2cqw;height:2cqw;border-radius:50%;background:#8aa39d;animation:lvdot 1s infinite}
+.lv-chat .typing i:nth-child(2){animation-delay:.15s}.lv-chat .typing i:nth-child(3){animation-delay:.3s}
+@keyframes lvdot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-.8cqw)}}
+.lv-chat .ch-in{border-top:1px solid #e1e6e5;background:#fff;padding:3.5% 4%;display:flex;gap:3%}
+.lv-chat .ch-in span{flex:1;border:1.5px solid #137a6c;border-radius:3cqw;padding:2.5% 4%;color:#7a8a86;font-size:4.4cqw}
+.lv-chat .ch-in em{font-style:normal;background:#137a6c;color:#fff;border-radius:3cqw;padding:2.5% 5%;font-size:4.4cqw;font-weight:700}
+.lv-chat .m{opacity:0}
+.lv-chat.lv-anim .m1{animation:lvm1 14s infinite}.lv-chat.lv-anim .m2{animation:lvm2 14s infinite}
+.lv-chat.lv-anim .m3{animation:lvm3 14s infinite}.lv-chat.lv-anim .m4{animation:lvm4 14s infinite}
+.lv-chat.lv-anim .m5{animation:lvm5 14s infinite}
+.lv-chat .m0{opacity:1}
+.lv-chat .chips.m0{opacity:1;max-height:40cqw;transition:none}
+.lv-chat.lv-anim .chips.m0{animation:lvchips 14s infinite}
+@keyframes lvchips{0%,20%{opacity:1;max-height:40cqw;margin:0}23%,95%{opacity:0;max-height:0;overflow:hidden;margin:-1.2% 0}97%,100%{opacity:1;max-height:40cqw}}
+@keyframes lvm1{0%,20%{opacity:0}22%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes lvm2{0%,24%{opacity:0}26%,34%{opacity:1}36%,100%{opacity:0}}
+@keyframes lvm3{0%,35%{opacity:0}37%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes lvm4{0%,56%{opacity:0}58%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes lvm5{0%,62%{opacity:0}64%,70%{opacity:1}72%,100%{opacity:0}}
+.lv-still .lv-scroll,.lv-still .lv-scroll *,.lv-chat.lv-still,.lv-chat.lv-still *{animation:none!important}
+.lv-still .lv-scroll{transform:translateY(0)}
+.lv-chat.lv-still .m{opacity:1}.lv-chat.lv-still .m2,.lv-chat.lv-still .m5{display:none}
+@media (prefers-reduced-motion: reduce){
+ .lv-scroll,.lv-scroll *,.lv-chat,.lv-chat *,.livebadge:before{animation:none!important}
+ .lv-scroll{transform:translateY(0)!important}
+ .lv-chat .m{opacity:1}.lv-chat .m2,.lv-chat .m5{display:none}
+}
+</style>
+</head>
+<body>
+<header class="site">
+ <div class="wrap nav">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Chippewa Digital</a>
+  <nav class="links" aria-label="Main">
+   <a href="#services">Services</a><a href="#christmas-special">Christmas Special</a><a href="#samples">Sample work</a><a href="#why">Why us</a><a href="#process">How it works</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn sm" href="#contact">Free sample page</a>
+ </div>
+</header>
+<div class="xmas"><b>Christmas Special: limited time deals.</b> Lower prices if you sign up by <b>December 31, 2026</b>, and you keep that monthly rate for as long as you stay. Limited to the first 5 clients. <a href="#services">See the deals</a></div>
+
+
+<main id="top">
+<section class="hero">
+ <div class="wrap grid">
+  <div>
+   <div class="eyebrow">Eau Claire &amp; the Chippewa Valley</div>
+   <h1>A website that works on a phone, and a reply for every customer who reaches out.</h1>
+   <p class="lead">We build and look after simple websites, lead follow-up and website chat helpers for local small businesses: trades, cleaners, salons, shops and cafes. You keep ownership of everything. One person to call, one small monthly fee.</p>
+   <div class="cta-row">
+    <a class="btn" href="#contact">Get a free sample page</a>
+    <a class="btn ghost" href="#services">See packages and prices</a>
+   </div>
+   <p class="fine">Based in Eau Claire, Wisconsin. Websites from $300 to build + $25/month. No long contracts. <a href="#services">Christmas Special pricing available through Dec 31.</a></p>
+  </div>
+  <div>
+   <div class="browser" aria-label="Sample website screenshot">
+    <div class="bar"><span></span><span></span><span></span><em>Sample site (fictional business)</em></div>
+    <img src="assets/sample-site-landscaping.png" alt="Screenshot of a sample landscaping website we built as a demo" width="1440" height="900" fetchpriority="high">
+   </div>
+   <p class="fine" style="margin-top:10px"><span class="tag">Sample work</span> A demo we built for a fictional landscaper, not a client.</p>
+  </div>
+ </div>
+</section>
+
+<section id="services">
+ <div class="wrap">
+  <div class="eyebrow">Packages</div>
+  <h2>Four clear packages. Prices up front.</h2>
+  <p class="lead">Pick one, or start with the website and add the rest later. Month-to-month care plans, cancel with 30 days' notice.</p>
+  <div class="cards c4">
+   <article class="card">
+    <h3>Website + Care</h3>
+    <p class="price">$500 <small>setup</small></p>
+    <p class="price" style="font-size:1.3rem">$45 <small>/ month</small></p>
+    <ul>
+     <li>Mobile-friendly site, up to 5 pages</li>
+     <li>Tap-to-call and Google-ready basics</li>
+     <li>Hosting, security certificate, backups</li>
+     <li>Small edits every month</li>
+    </ul>
+    <p class="fine">One-page Starter: $300 + $25/mo. Larger Plus: $800 + $65/mo.</p>
+    <div class="deal"><span class="lbl">Christmas Special deal</span><b>$400 setup + $35/mo</b><br>Starter: $300 + $19/mo &middot; Plus: $600 + $49/mo</div>
+    <a class="btn ghost" href="#contact">Ask about this</a>
+   </article>
+   <article class="card">
+    <h3>Lead Capture &amp; Follow-Up</h3>
+    <p class="price">$450 <small>setup</small></p>
+    <p class="price" style="font-size:1.3rem">$75 <small>/ month</small></p>
+    <ul>
+     <li>Quote form that saves every lead to your Google Sheet</li>
+     <li>Instant email alert to you, confirmation to the customer</li>
+     <li>Daily "who still needs a reply" email</li>
+    </ul>
+    <div class="deal"><span class="lbl">Christmas Special deal</span><b>$400 setup + $55/mo</b></div>
+    <a class="btn ghost" href="#contact">Ask about this</a>
+   </article>
+   <article class="card">
+    <h3>AI Website Chatbot</h3>
+    <p class="price">$350 <small>setup</small></p>
+    <p class="price" style="font-size:1.3rem">$49 <small>/ month</small></p>
+    <ul>
+     <li>Answers hours, services, area and pricing from questions you approve</li>
+     <li>Says it is automated; hands off to you when unsure</li>
+     <li>Saves every chat so you can follow up</li>
+    </ul>
+    <div class="deal"><span class="lbl">Christmas Special deal</span><b>$349 setup + $39/mo</b></div>
+    <a class="btn ghost" href="#contact">Ask about this</a>
+   </article>
+   <article class="card feat">
+    <span class="tag green" style="align-self:flex-start;margin-bottom:8px">Best value</span>
+    <h3>All-in-One Bundle</h3>
+    <p class="price">$1,000 <small>setup</small></p>
+    <p class="price" style="font-size:1.3rem">$129 <small>/ month</small></p>
+    <ul>
+     <li>Website + lead capture + chatbot, working together</li>
+     <li>Saves $300 setup and $40/month vs. buying separately</li>
+     <li>One monthly check-in</li>
+    </ul>
+    <div class="deal"><span class="lbl">Christmas Special deal</span><b>$749 setup + $99/mo</b></div>
+    <a class="btn" href="#contact">Get a free sample page</a>
+   </article>
+  </div>
+  <p class="fine" style="margin-top:16px">Prices are starting points for typical small-business needs, not a final quote. Domain registration (about $11-15/year) and any third-party app fees are paid by you in your own accounts. Not included: ads, SEO campaigns, online stores.</p>
+  <div class="notice" id="christmas-special"><b>Christmas Special terms:</b> The limited time deals above are for clients who sign up by <b>December 31, 2026</b>, and are limited to the first 5 clients. The prices shown on each card are our standard prices. If you sign up during the special, you keep your special monthly rate for as long as you stay on the plan. After December 31, 2026 (or once 5 clients have signed up), new clients pay the standard prices.</div>
+ </div>
+</section>
+
+<section id="samples" class="alt">
+ <div class="wrap">
+  <div class="eyebrow">Sample work</div>
+  <h2>See what we build.</h2>
+  <div class="notice"><b>All of this is sample work.</b> These are demo projects for fictional businesses ("BrightPath Home Services", "Cedar &amp; Clover Landscaping", "Bright Nest Home Cleaning" and "Northline Heating &amp; Air"). They are not real clients, and we are not showing client testimonials or results because we do not have any yet.</div>
+  <p class="livecap"><span class="livebadge">Live preview</span> The previews marked "live preview" are small working demos that play on their own: the page scrolls, headings fade in, a quote form fills in and sends, and the chat helper types its replies. If your device is set to reduce motion, they show as still previews.</p>
+  <div class="samples">
+   <div class="sample"><figure><div class="browser lvframe"><div class="bar"><span></span><span></span><span></span><em>cedarclover-sample.example (fictional)</em></div><div class="lv lv-land lv-still" data-live aria-hidden="true">
+    <div class="lv-scroll">
+     <div class="lv-sec lv-hero">
+      <div class="lv-nav"><b>Cedar &amp; Clover Landscaping</b><span>Services &middot; Gallery &middot; Contact</span><em>Get a free quote</em></div>
+      <div class="lv-eb">Eau Claire &amp; Chippewa Valley</div>
+      <div class="lv-h">Lawns and landscapes<br>that feel cared for.</div>
+      <p class="lv-p">Mowing, cleanups, mulch and seasonal care from a local crew that shows up.</p>
+      <div class="lv-btns"><span class="lv-btn a">Get a free quote</span><span class="lv-btn b">See our work</span></div>
+      <div class="lv-chips">&#10003; Local crew &nbsp; &#10003; Free estimates &nbsp; &#10003; Insured</div>
+      <div class="lv-art"></div>
+     </div>
+     <div class="lv-sec svc">
+      <div class="lv-sh">SERVICES</div>
+      <div class="lv-h2">What we take care of</div>
+      <div class="lv-grid"><div class="lv-tile"><b>Lawn care</b>Weekly mowing, edging and trimming.</div><div class="lv-tile"><b>Seasonal cleanups</b>Spring and fall yard cleanups.</div><div class="lv-tile"><b>Landscaping</b>Mulch, beds and planting.</div></div>
+     </div>
+     <div class="lv-sec form">
+      <div class="lv-sh">GET IN TOUCH</div>
+      <div class="lv-h2">Request a free quote</div>
+      <div class="lv-formwrap">
+       <div class="lv-form">
+        <div class="lv-in t1"><span class="lv-type">Jordan Sample</span></div>
+        <div class="lv-in t2"><span class="lv-type">Please send me a quote</span></div>
+        <div class="lv-in ta"></div>
+        <span class="lv-btn a lv-send" style="justify-self:start">Send request</span>
+       </div>
+       <div class="lv-ok">&#10003; Request sent. The owner gets an email right away.</div>
+      </div>
+     </div>
+    </div>
+   </div></div><figcaption><span class="tag">Sample site &middot; live preview</span> Cedar &amp; Clover Landscaping (fictional). Hero, services and a quote request that reaches the owner.</figcaption></figure></div>
+   <div class="sample"><figure><div class="browser lvframe"><div class="bar"><span></span><span></span><span></span><em>northline-sample.example (fictional)</em></div><div class="lv lv-hvac lv-still" data-live aria-hidden="true">
+    <div class="lv-scroll">
+     <div class="lv-sec lv-hero">
+      <div class="lv-nav"><b>&#10052;&#65039; NORTHLINE</b><span>Services &middot; Maintenance &middot; Contact</span><em>Call for service</em></div>
+      <div class="lv-eb">Heating &middot; Cooling &middot; Indoor air</div>
+      <div class="lv-h"><span class="c">COOL</span> IN SUMMER.<br><span class="w">WARM</span> IN WINTER.</div>
+      <p class="lv-p">Trusted heating and AC repair, installation and tune-ups for homes and small businesses.</p>
+      <div class="lv-btns"><span class="lv-btn a">Call for service</span><span class="lv-btn b">Request service</span></div>
+      <div class="lv-chips">&#10003; Upfront pricing &nbsp; &#10003; Licensed &amp; insured &nbsp; &#10003; All major brands</div>
+      <div class="lv-art"></div>
+     </div>
+     <div class="lv-sec svc">
+      <div class="lv-sh">SERVICES</div>
+      <div class="lv-h2">Heating, cooling and air quality</div>
+      <div class="lv-grid"><div class="lv-tile"><b>AC repair</b>Fast diagnosis and honest options.</div><div class="lv-tile"><b>Furnace service</b>Tune-ups and repairs before winter.</div><div class="lv-tile"><b>Maintenance</b>Seasonal plans that keep systems running.</div></div>
+     </div>
+     <div class="lv-sec form">
+      <div class="lv-sh">GET IN TOUCH</div>
+      <div class="lv-h2">Request service</div>
+      <div class="lv-formwrap">
+       <div class="lv-form">
+        <div class="lv-in t1"><span class="lv-type">Jordan Sample</span></div>
+        <div class="lv-in t2"><span class="lv-type">Please send me a quote</span></div>
+        <div class="lv-in ta"></div>
+        <span class="lv-btn a lv-send" style="justify-self:start">Send request</span>
+       </div>
+       <div class="lv-ok">&#10003; Request sent. The owner gets an email right away.</div>
+      </div>
+     </div>
+    </div>
+   </div></div><figcaption><span class="tag">Sample site &middot; live preview</span> Northline Heating &amp; Air (fictional). Phone-first layout for a call-driven trade.</figcaption></figure></div>
+   <div class="sample"><figure><div class="browser lvframe"><div class="bar"><span></span><span></span><span></span><em>brightnest-sample.example (fictional)</em></div><div class="lv lv-clean lv-still" data-live aria-hidden="true">
+    <div class="lv-scroll">
+     <div class="lv-sec lv-hero">
+      <div class="lv-nav"><b>&#8962; Bright Nest <i>Home Cleaning</i></b><span>Packages &middot; What's included &middot; How it works</span><em>Get a free quote</em></div>
+      <div class="lv-eb">&#10024; Serving Eau Claire &amp; nearby</div>
+      <div class="lv-h">Come home to a<br>sparkling clean<br>house.</div>
+      <p class="lv-p">Friendly, thorough home cleaning with clear prices and flexible scheduling.</p>
+      <div class="lv-btns"><span class="lv-btn a">Get a free quote</span><span class="lv-btn b">See packages</span></div>
+      <div class="lv-chips">&#10003; Vetted cleaners &nbsp; &#10003; Supplies included &nbsp; &#10003; Easy rescheduling</div>
+      <div class="lv-art"><u></u><span class="lv-spark" style="left:10%;top:8%">&#10022;</span><span class="lv-spark" style="left:82%;top:62%;animation-delay:1.2s">&#10022;</span></div>
+     </div>
+     <div class="lv-sec svc">
+      <div class="lv-sh">SERVICES</div>
+      <div class="lv-h2">Cleaning packages</div>
+      <div class="lv-grid"><div class="lv-tile"><b>Standard clean</b>Weekly or bi-weekly upkeep.</div><div class="lv-tile"><b>Deep clean</b>Top-to-bottom detail cleaning.</div><div class="lv-tile"><b>Move-out</b>Leave the place spotless.</div></div>
+     </div>
+     <div class="lv-sec form">
+      <div class="lv-sh">GET IN TOUCH</div>
+      <div class="lv-h2">Get a free quote</div>
+      <div class="lv-formwrap">
+       <div class="lv-form">
+        <div class="lv-in t1"><span class="lv-type">Jordan Sample</span></div>
+        <div class="lv-in t2"><span class="lv-type">Please send me a quote</span></div>
+        <div class="lv-in ta"></div>
+        <span class="lv-btn a lv-send" style="justify-self:start">Send request</span>
+       </div>
+       <div class="lv-ok">&#10003; Request sent. The owner gets an email right away.</div>
+      </div>
+     </div>
+    </div>
+   </div></div><figcaption><span class="tag">Sample site &middot; live preview</span> Bright Nest Home Cleaning (fictional). Clear services, area and quote button.</figcaption></figure></div>
+   <div class="sample"><figure><div class="shot"><img src="assets/sample-lead-form.png" alt="Sample quote request form" width="1024" height="640"></div><figcaption><span class="tag">Sample automation</span> A quote form that feeds the lead sheet (BrightPath, fictional).</figcaption></figure></div>
+   <div class="sample"><figure><div class="shot"><img src="assets/sample-owner-alert.png" alt="Sample owner alert email for a new lead" width="1024" height="711"></div><figcaption><span class="tag">Sample automation</span> The owner gets an alert with the lead's details and a priority label.</figcaption></figure></div>
+   <div class="sample"><figure><div class="shot"><div class="lv lv-chat lv-still" data-live aria-hidden="true">
+   <div class="ch-head"><div class="ch-av">BP</div><div><b>BrightPath Assistant</b><small>&#9679; Answers from our FAQ &middot; replies instantly</small></div></div>
+   <div class="ch-body">
+    <div class="bub bot m0">Hi! &#128075; I'm the BrightPath assistant. Ask me about pricing, hours, booking, our service area or policies.</div>
+    <div class="chips m0"><span class="chip pick">How much does a cleaning cost?</span><span class="chip">What are your hours?</span><span class="chip">Which areas do you serve?</span></div>
+    <div class="bub me m1">How much does a deep clean cost?</div>
+    <div class="bub bot m2 typing"><i></i><i></i><i></i></div>
+    <div class="bub bot m3">Pricing depends on the size of the space and the type of cleaning. Standard home cleans start at $120, and deep or move-out cleans start at $220. We give free, no-obligation quotes.</div>
+    <div class="bub me m4">Are you open on weekends?</div>
+    <div class="bub bot m5 typing"><i></i><i></i><i></i></div>
+   </div>
+   <div class="ch-in"><span>Ask about pricing, hours, booking...</span><em>Send</em></div>
+  </div></div><figcaption><span class="tag">Sample chat helper &middot; live preview</span> Answers only from an approved FAQ and hands off when unsure (BrightPath, fictional).</figcaption></figure></div>
+   <div class="sample"><figure><div class="shot"><img src="assets/sample-digest.png" alt="Sample morning follow-up list email" width="1024" height="705"></div><figcaption><span class="tag">Sample automation</span> A daily follow-up list of leads still waiting for a reply.</figcaption></figure></div>
+  </div>
+ </div>
+</section>
+
+<section id="why">
+ <div class="wrap">
+  <div class="eyebrow">Why pay us instead of DIY?</div>
+  <h2>You can build it yourself. Here is the honest trade.</h2>
+  <p class="lead">Wix, Squarespace and Zapier are real tools and cost about $75-$85 a month together. What you are really paying for with us is your time and having it done right.</p>
+  <div class="cols3">
+   <div class="mini"><b>Your time</b>A simple one-page Wix site is a 3-5 hour job for someone who knows what they want, and a full site can take anywhere from 2 hours to 2 months (<a href="https://www.wixmadesimple.com/post/how-long-does-it-take-to-build-a-website-on-wix-the-honest-answer">Wix Made Simple</a>). A professional builds a five-page Squarespace site in 20-35 hours (<a href="https://www.squareko.com/blog/how-long-does-it-take-to-build-a-squarespace-website">Squareko</a>).</div>
+   <div class="mini"><b>Tools, per month</b>Wix $17-$39, Squarespace $19-$29, Zapier from $19.99, self-serve chatbots from about $24 (<a href="https://testthestack.com/wix-pricing/">Wix</a>, <a href="https://saaspricealerts.com/guides/squarespace-pricing/">Squarespace</a>, <a href="https://adigitalboom.com/guides/zapier-pricing/">Zapier</a>, <a href="https://zeebrix.com/blog/ai-chatbot-cost-small-business/">chatbots</a>). Prices checked Dec 14, 2026.</div>
+   <div class="mini"><b>What we do</b>Built in days, maintained monthly, and one person to call. Your domain, Google profile and spreadsheet stay in your accounts.</div>
+  </div>
+  <h3 style="margin-top:34px">Small mistakes that cost local businesses customers</h3>
+  <div class="tbl"><table>
+   <tr><th>Mistake</th><th>What the research says</th></tr>
+   <tr><td>Slow mobile site</td><td>Google found 53% of mobile visits were abandoned when a page took over 3 seconds to load (2016 study, <a href="https://blog.google/products/admanager/the-need-for-mobile-speed/">Google</a>).</td></tr>
+   <tr><td>No Google Business Profile</td><td>Only 35% of small businesses have one, while 71% of consumers use Google for reviews (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/">BrightLocal</a>).</td></tr>
+   <tr><td>Slow or no reply to a lead</td><td>In a Harvard Business Review study of 2,241 firms, the average first response took 42 hours (<a href="https://ainora.lt/blog/lead-response-time-5-minutes-study-2026">summary</a>). 82% of consumers say they would call a competitor after an unanswered call (<a href="https://www.quo.com/blog/small-business-callback-statistics/">Quo, citing CallRail</a>).</td></tr>
+  </table></div>
+  <p class="src">These are third-party surveys and studies, shown for direction. We cannot promise results for any one business.</p>
+  <div class="two" style="margin-top:30px">
+   <div class="mini"><b>Simple math</b>Monthly fee divided by profit per job. If one new job is worth $500 to you, the $129 Bundle fee is covered by one job every four months, and the $45 website care plan by one job a year. If a job is worth $150, the $45 plan is covered by one job every three months. Use your own number.</div>
+   <div class="mini"><b>When DIY is right</b>If you only need a one-page "business card" site, get very few leads, or enjoy building it, DIY is a good choice. We will tell you so.</div>
+  </div>
+ </div>
+</section>
+
+<section id="process" class="alt">
+ <div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>From "hello" to live in about two weeks.</h2>
+  <ol class="steps">
+   <li><b>Free sample page</b>We make a sample homepage for your business so you can see it before spending anything.</li>
+   <li><b>Quick call (10-15 min)</b>You tell us your services, area, hours and what you want customers to do: call, book or request a quote.</li>
+   <li><b>We build it</b>First draft in about 5 business days after we have your photos and details. You review it and ask for changes (2 rounds included).</li>
+   <li><b>Launch on your accounts</b>Your domain, your Google Business Profile, your spreadsheet. We help set them up and never hold them hostage.</li>
+   <li><b>Monthly care</b>Hosting, backups, form checks and small edits. A short monthly check-in so nothing quietly breaks.</li>
+  </ol>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap two">
+  <div>
+   <div class="eyebrow">Who you are working with</div>
+   <h2>A local person, backed by AI tools.</h2>
+   <p>The pages, forms and chat helpers are produced with AI tools and reviewed by a person before anything goes live. We tell you when AI is involved, and the website chat helper always says it is an automated assistant.</p>
+  </div>
+  <div class="mini"><b>Our promises</b>
+   <ul style="margin:6px 0 0;padding-left:1.1em">
+    <li>Plain-English prices before you commit</li>
+    <li>You own your domain, content and accounts</li>
+    <li>No made-up reviews, stats or promises of rankings</li>
+    <li>One follow-up email, and we stop when you say no</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="faq" class="alt">
+ <div class="wrap" style="max-width:820px">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions owners ask.</h2>
+  <details><summary>Do I own the website?</summary><p>Yes. Once the build fee is paid, you own the finished site files. Your domain is registered in your name, and your Google profile, email and spreadsheet stay in your accounts.</p></details>
+  <details><summary>What if I want to cancel?</summary><p>Care plans are month-to-month with 30 days' written notice. We give you a copy of your site files and help move your domain.</p></details>
+  <details><summary>Is the chat helper going to say something wrong?</summary><p>It answers only from a list of questions and answers that you approve. If it is not sure, it says so and offers to pass your customer's details to you. It always tells visitors it is an automated assistant.</p></details>
+  <details><summary>What happens to my customers' information?</summary><p>Lead details go to your own Google Sheet and email. We only use them to run your forms and follow-up, we do not sell or share them, and we delete them from our systems when you leave. Our written agreement covers this. (Agreement template: not legal advice.)</p></details>
+  <details><summary>Will this get me to the top of Google?</summary><p>We cannot promise rankings or a number of calls. We set up the basics that matter for local search: a fast mobile site, correct business details, and a complete Google Business Profile.</p></details>
+  <details><summary>Do you work with businesses outside Eau Claire?</summary><p>Our focus is Eau Claire, Chippewa Falls, Altoona, Menomonie and the surrounding Chippewa Valley. Ask if you are a bit farther out.</p></details>
+  <details><summary>How much will it really cost me in total?</summary><p>The package price, plus your domain (about $11-15 a year) and any third-party fees you choose, such as business email at about $7 per user per month for Google Workspace. We list these before you sign.</p></details>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="wrap two">
+  <div>
+   <div class="eyebrow" style="color:#ffd9a8">Contact</div>
+   <h2>Want a free sample page for your business?</h2>
+   <p>Send your business name and website or Facebook page, and we will put together a sample homepage you can look at. No pressure, no obligation.</p>
+     </div>
+  <div class="box">
+   <p style="margin:0 0 6px"><b>Email:</b> <a href="mailto:Chrissullens.cs@gmail.com">Chrissullens.cs@gmail.com</a></p>
+   <p style="margin:0 0 6px"><b>Service area:</b> Eau Claire, Chippewa Falls, Altoona, Menomonie and the Chippewa Valley, Wisconsin</p>
+   <p style="margin:0 0 14px"><b>Mailing address:</b> 7447 Partridge Rd, Suite 4, Eau Claire, WI 54703</p>
+   <a class="btn" href="mailto:Chrissullens.cs@gmail.com?subject=Free%20sample%20page">Email us</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p style="margin:0 0 6px"><b>Chippewa Digital</b> &middot; 7447 Partridge Rd, Suite 4, Eau Claire, WI 54703 &middot; Christopher James Sullens, sole proprietor</p>
+  <p style="margin:0">Sample work shown is for fictional businesses. Prices are starting points, not quotes. Statistics are from third-party sources linked above. Service agreement template is not legal advice. &copy; 2026 Chippewa Digital.</p>
+ </div>
+</footer>
+<script>
+(function(){
+  var els = document.querySelectorAll('[data-live]');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function apply(){
+    var reduce = mq && mq.matches;
+    els.forEach(function(el){
+      el.classList.toggle('lv-still', !!reduce);
+      el.classList.toggle('lv-anim', !reduce);
+    });
+  }
+  apply();
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var st = e.isIntersecting ? 'running' : 'paused';
+        e.target.style.animationPlayState = st;
+        e.target.querySelectorAll('*').forEach(function(n){ n.style.animationPlayState = st; });
+      });
+    }, {threshold: 0.15});
+    els.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
